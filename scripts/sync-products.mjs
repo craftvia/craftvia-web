@@ -1,10 +1,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repositories = [
 	{ name: 'craftvia-core-s-g031', id: 'core-s-g031' },
+	{ name: 'craftvia-core-s-g431', id: 'core-s-g431' },
+	{ name: 'craftvia-core-s-RP235xA', id: 'core-s-rp235xa' },
 	{ name: 'craftvia-station-s', id: 'station-s' },
 	{ name: 'craftvia-makercard-s', id: 'makercard-s' },
 ];
@@ -55,6 +57,10 @@ for (const { repository, product, source, local } of loaded) {
 		if (!response.ok) throw new Error(`Unable to load ${remoteImageUrl}: HTTP ${response.status}.`);
 		image = Buffer.from(await response.arrayBuffer());
 	}
-	await writeFile(resolve(imageOutputDirectory, `${repository.id}.webp`), image);
+	const imageExtension = extname(imagePath).toLowerCase();
+	if (!['.png', '.webp', '.jpg', '.jpeg'].includes(imageExtension)) {
+		throw new Error(`${source}: unsupported product image extension "${imageExtension}".`);
+	}
+	await writeFile(resolve(imageOutputDirectory, `${repository.id}${imageExtension}`), image);
 	console.log(`Synced ${product.name ?? 'unnamed product'} from ${source}`);
 }

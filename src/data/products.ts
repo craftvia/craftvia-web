@@ -28,6 +28,8 @@ export interface ProductMetadata {
 
 const repositories = [
 	{ name: 'craftvia-core-s-g031', id: 'core-s-g031' },
+	{ name: 'craftvia-core-s-g431', id: 'core-s-g431' },
+	{ name: 'craftvia-core-s-RP235xA', id: 'core-s-rp235xa' },
 	{ name: 'craftvia-station-s', id: 'station-s' },
 	{ name: 'craftvia-makercard-s', id: 'makercard-s' },
 ] as const;
