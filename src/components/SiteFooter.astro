@@ -1,0 +1,35 @@
+---
+interface Link {
+	label: string;
+	href: string;
+	external?: boolean;
+}
+
+interface Props {
+	tagline: string;
+	links: Link[];
+}
+
+const { tagline, links } = Astro.props;
+---
+
+<footer>
+	<div>
+		<img src="/craftvia-wordmark.svg" alt="CraftVia" />
+		<p>{tagline}</p>
+	</div>
+	<nav aria-label="Footer navigation">
+		{links.map((link) => <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>{link.label}</a>)}
+	</nav>
+	<small>© {new Date().getFullYear()} CraftVia</small>
+</footer>
+
+<style>
+	footer { min-height:200px; display:grid; grid-template-columns:1fr auto auto; gap:70px; align-items:center; padding:50px max(7vw,calc((100% - var(--content-max))/2)); color:rgba(255,255,255,.65); background:#111a14; }
+	footer img { width:130px; filter:brightness(0) invert(1); }
+	footer p { margin:12px 0 0; font-size:12px; }
+	nav { display:flex; gap:25px; font-size:12px; }
+	a { color:inherit; text-decoration:none; }
+	small { font-size:11px; }
+	@media (max-width:560px) { footer { grid-template-columns:1fr; gap:30px; padding:55px 20px; } }
+</style>

@@ -1,0 +1,66 @@
+---
+interface Link {
+	label: string;
+	href: string;
+	lang?: string;
+	external?: boolean;
+	button?: boolean;
+}
+
+interface Props {
+	variant?: 'home' | 'compact';
+	homeHref: string;
+	homeLabel?: string;
+	navLabel: string;
+	primaryLinks?: Link[];
+	secondaryLinks?: Link[];
+}
+
+const {
+	variant = 'home',
+	homeHref,
+	homeLabel = 'CraftVia home',
+	navLabel,
+	primaryLinks = [],
+	secondaryLinks = [],
+} = Astro.props;
+const externalAttrs = (link: Link) => link.external ? { target: '_blank', rel: 'noreferrer' } : {};
+---
+
+<header class:list={{ compact: variant === 'compact' }}>
+	<a class="brand" href={homeHref} aria-label={homeLabel}><img src="/craftvia-wordmark.svg" alt="CraftVia" /></a>
+	<nav aria-label={navLabel}>
+		{primaryLinks.map((link) => (
+			<a class:list={{ button: link.button }} href={link.href} lang={link.lang} {...externalAttrs(link)}>{link.label}</a>
+		))}
+	</nav>
+	{secondaryLinks.length > 0 && (
+		<div class="tools">
+			{secondaryLinks.map((link) => (
+				<a class:list={{ button: link.button }} href={link.href} lang={link.lang} {...externalAttrs(link)}>{link.label}</a>
+			))}
+		</div>
+	)}
+</header>
+
+<style>
+	header { position:sticky; top:0; z-index:20; height:72px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 max(5vw,calc((100% - var(--content-max))/2)); background:rgba(247,248,245,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(12px); }
+	header.compact { display:flex; justify-content:space-between; }
+	.brand img { display:block; width:136px; }
+	nav { display:flex; align-items:center; gap:30px; color:var(--muted); font-size:12px; font-weight:600; }
+	nav a:hover { color:var(--green); }
+	.tools { justify-self:end; display:flex; align-items:center; gap:13px; font-size:12px; font-weight:600; }
+	.tools a:not(.button) { padding:8px 10px; }
+	.button { padding:9px 14px; border:1px solid var(--ink); border-radius:2px; color:var(--ink); }
+	.compact nav { gap:26px; }
+	@media (max-width:900px) {
+		header:not(.compact) { grid-template-columns:1fr auto; }
+		header:not(.compact) nav { display:none; }
+	}
+	@media (max-width:560px) {
+		header { height:64px; padding:0 20px; }
+		.brand img { width:120px; }
+		.tools .button { display:none; }
+		.compact nav a:first-child { display:none; }
+	}
+</style>

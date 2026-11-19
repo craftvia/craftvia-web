@@ -1,4 +1,7 @@
 ---
+import SeoHead from './SeoHead.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
 import { loadProducts } from '../data/products';
 
 type Language = 'en' | 'ja';
@@ -127,6 +130,7 @@ const productRows = [
 		summary: product.summary[lang],
 		href: product.repository,
 		image: `/generated/products/${product.id}${product.image.slice(product.image.lastIndexOf('.'))}`,
+		pageHref: product.id === 'makercard-s' ? '/mc' : null,
 	})),
 	...copy.products.map((product) => ({
 		name: product[0],
@@ -136,6 +140,7 @@ const productRows = [
 		summary: product[3],
 		href: 'https://github.com/craftvia',
 		image: null,
+		pageHref: null,
 	})),
 ];
 
@@ -153,41 +158,35 @@ const ogImageAlt = ja
 <!doctype html>
 <html lang={lang}>
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="description" content={copy.description} />
-		<meta name="generator" content={Astro.generator} />
-		<link rel="canonical" href={canonicalUrl} />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="CraftVia" />
-		<meta property="og:title" content={copy.title} />
-		<meta property="og:description" content={copy.description} />
-		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:locale" content={ogLocale} />
-		<meta property="og:locale:alternate" content={ogAlternateLocale} />
-		<meta property="og:image" content={ogImageUrl} />
-		<meta property="og:image:secure_url" content={ogImageUrl} />
-		<meta property="og:image:type" content="image/png" />
-		<meta property="og:image:width" content="1731" />
-		<meta property="og:image:height" content="909" />
-		<meta property="og:image:alt" content={ogImageAlt} />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={copy.title} />
-		<meta name="twitter:description" content={copy.description} />
-		<meta name="twitter:image" content={ogImageUrl} />
-		<meta name="twitter:image:alt" content={ogImageAlt} />
-		<link rel="icon" type="image/svg+xml" href="/craftvia-icon.svg" />
-		<link rel="alternate" hreflang="en" href="/" /><link rel="alternate" hreflang="ja" href="/ja/" /><link rel="alternate" hreflang="x-default" href="/" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
-		<title>{copy.title}</title>
+		<SeoHead
+			title={copy.title}
+			description={copy.description}
+			canonicalUrl={canonicalUrl}
+			locale={ogLocale}
+			alternateLocale={ogAlternateLocale}
+			imageUrl={ogImageUrl}
+			imageAlt={ogImageAlt}
+			imageType="image/png"
+			imageWidth={1731}
+			imageHeight={909}
+			alternates={[
+				{ hreflang: 'en', href: '/' },
+				{ hreflang: 'ja', href: '/ja/' },
+				{ hreflang: 'x-default', href: '/' },
+			]}
+		/>
 	</head>
 	<body>
-		<header>
-			<a class="brand" href={ja ? '/ja/' : '/'}><img src="/craftvia-wordmark.svg" alt="CraftVia" /></a>
-			<nav aria-label="Main navigation">{copy.nav.map((item, i) => <a href={`#${anchorIds[i]}`}>{item}</a>)}</nav>
-			<div class="tools"><a class="language" href={otherPath} lang={ja ? 'en' : 'ja'}>{ja ? 'EN' : '日本語'}</a><a class="github" href="https://github.com/craftvia" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-		</header>
+		<SiteHeader
+			homeHref={ja ? '/ja/' : '/'}
+			homeLabel={ja ? 'CraftVia 日本語トップページ' : 'CraftVia home'}
+			navLabel={ja ? 'メインナビゲーション' : 'Main navigation'}
+			primaryLinks={copy.nav.map((item, i) => ({ label: item, href: `#${anchorIds[i]}` }))}
+			secondaryLinks={[
+				{ label: ja ? 'EN' : '日本語', href: otherPath, lang: ja ? 'en' : 'ja' },
+				{ label: 'GitHub ↗', href: 'https://github.com/craftvia', external: true, button: true },
+			]}
+		/>
 
 		<main>
 			<section class="hero" id="overview">
@@ -207,7 +206,7 @@ const ogImageAlt = ja
 
 			<section class="path section"><div class="path-copy"><p class="label">{copy.pathLabel}</p><h2>{copy.pathTitle}</h2><p>{copy.pathIntro}</p></div><div class="path-steps">{copy.path.map((step, i) => <div><span>{i + 1}</span><strong>{step}</strong>{i < copy.path.length - 1 && <b>↓</b>}</div>)}</div></section>
 
-			<section class="status section" id="status"><div class="section-head"><p>{copy.statusSection}</p><h2>{copy.statusTitle}</h2></div><div class="product-table">{productRows.map((product) => <article class:list={{ 'with-image': product.image, 'without-image': !product.image }}>{product.image && <a class="product-image" href={product.href} target="_blank" rel="noreferrer" aria-label={`${product.name} on GitHub`}><img src={product.image} alt={ja ? `${product.name} 基板レンダリング` : `${product.name} board rendering`} loading="lazy" decoding="async" /></a>}<div class="product-identity"><span>{product.role}</span><h3>{product.name}</h3>{product.meta && <small class="product-meta">{product.meta}</small>}</div><div class="state">{product.state}</div><p>{product.summary}</p><a class="product-link" href={product.href} target="_blank" rel="noreferrer" aria-label={`${product.name} on GitHub`}>GitHub ↗</a></article>)}</div></section>
+			<section class="status section" id="status"><div class="section-head"><p>{copy.statusSection}</p><h2>{copy.statusTitle}</h2></div><div class="product-table">{productRows.map((product) => <article class:list={{ 'with-image': product.image, 'without-image': !product.image }}>{product.image && <a class="product-image" href={product.pageHref ?? product.href} target={product.pageHref ? undefined : '_blank'} rel={product.pageHref ? undefined : 'noreferrer'} aria-label={product.pageHref ? `${product.name} ${ja ? '製品ページ' : 'product page'}` : `${product.name} on GitHub`}><img src={product.image} alt={ja ? `${product.name} 基板レンダリング` : `${product.name} board rendering`} loading="lazy" decoding="async" /></a>}<div class="product-identity"><span>{product.role}</span><h3>{product.name}</h3>{product.meta && <small class="product-meta">{product.meta}</small>}</div><div class="state">{product.state}</div><p>{product.summary}</p><div class="product-links">{product.pageHref && <a class="product-link featured" href={product.pageHref}>{ja ? '製品ページ' : 'Product page'}</a>}<a class="product-link" href={product.href} target="_blank" rel="noreferrer" aria-label={`${product.name} on GitHub`}>GitHub ↗</a></div></article>)}</div></section>
 
 			<section class="principles section" id="principles"><div class="section-head"><p>{copy.principlesLabel}</p><h2>{copy.principlesTitle}</h2></div><div class="principle-grid">{copy.principles.map((item) => <article><span>{item[0]}</span><h3>{item[1]}</h3><p>{item[2]}</p></article>)}</div></section>
 
@@ -228,16 +227,13 @@ const ogImageAlt = ja
 			<section class="resources section" id="resources"><div class="section-head"><p>{copy.resourcesLabel}</p><h2>{copy.resourcesTitle}</h2></div><div class="resource-list">{copy.resources.map((item) => <a href={item[3]} target="_blank" rel="noreferrer"><div><h3>{item[0]}</h3><p>{item[1]}</p></div><span>{item[2]} ↗</span></a>)}</div><p class="canonical">{copy.canonicalNote}</p></section>
 		</main>
 
-		<footer><div><img src="/craftvia-wordmark.svg" alt="CraftVia" /><p>{copy.footerLine}</p></div><div class="footer-links"><a href={otherPath}>{ja ? 'English' : '日本語'}</a><a href="https://github.com/craftvia">GitHub</a></div><small>© {new Date().getFullYear()} CraftVia</small></footer>
+		<SiteFooter tagline={copy.footerLine} links={[{ label: ja ? 'English' : '日本語', href: otherPath }, { label: 'GitHub', href: 'https://github.com/craftvia', external: true }]} />
 	</body>
 </html>
 
 <style>
 	:root { --ink:#172019; --green:#0c6045; --line:#d8ddd8; --paper:#f7f8f5; --soft:#edf2ed; --accent:#c8ed45; --muted:#5f6962; --content-max:1440px; }
 	* { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; background:var(--paper); color:var(--ink); font-family:'DM Sans','Noto Sans JP',sans-serif; } a { color:inherit; text-decoration:none; }
-	header { position:sticky; top:0; z-index:20; height:72px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 max(5vw,calc((100% - var(--content-max))/2)); background:rgba(247,248,245,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(12px); }
-	.brand img { display:block; width:136px; } nav { display:flex; gap:30px; color:var(--muted); font-size:12px; font-weight:600; } nav a:hover { color:var(--green); }
-	.tools { justify-self:end; display:flex; align-items:center; gap:13px; font-size:12px; font-weight:600; } .language { padding:8px 10px; } .github { padding:9px 14px; border:1px solid var(--ink); border-radius:2px; }
 	.hero { min-height:650px; display:grid; grid-template-columns:minmax(0,2fr) minmax(280px,.75fr); gap:8vw; align-items:center; padding:90px max(7vw,calc((100% - var(--content-max))/2)) 100px; border-bottom:1px solid var(--line); }
 	.kicker, .section-head>p, .label { margin:0 0 24px; color:var(--green); font-size:11px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
 	h1 { margin:0; font-size:clamp(46px,5.2vw,76px); line-height:1.07; letter-spacing:-.055em; font-weight:600; } .lead { max-width:760px; margin:34px 0 0; color:var(--muted); font-size:16px; line-height:1.9; }
@@ -252,12 +248,11 @@ const ogImageAlt = ja
 	.family-diagram { padding:20px; } .cores { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; } .cores div { min-height:90px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.04); } .cores span,.station-box span { color:var(--accent); font-size:9px; font-weight:700; letter-spacing:.13em; } .cores strong { margin-top:7px; font-size:14px; } .connectors { height:55px; display:grid; grid-template-columns:repeat(3,1fr); padding:0 10%; } .connectors i { width:1px; height:100%; justify-self:center; background:rgba(200,237,69,.6); } .station-box { min-height:115px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid var(--accent); background:rgba(200,237,69,.08); } .station-box strong { margin:7px 0; font-size:20px; } .station-box small { color:rgba(255,255,255,.5); font-size:8px; letter-spacing:.14em; }
 	.path { display:grid; grid-template-columns:1fr 1fr; gap:10vw; background:var(--green); color:white; } .path-copy>p:last-child { max-width:620px; margin-top:28px; color:rgba(255,255,255,.7); line-height:1.8; } .path .label { color:var(--accent); }
 	.path-steps { border-top:1px solid rgba(255,255,255,.35); } .path-steps div { display:grid; grid-template-columns:40px 1fr 20px; align-items:center; min-height:78px; border-bottom:1px solid rgba(255,255,255,.35); } .path-steps span { color:var(--accent); font-size:11px; } .path-steps strong { font-size:16px; } .path-steps b { color:var(--accent); font-size:16px; font-weight:400; }
-	.product-table { border-top:1px solid var(--ink); } .product-table article { display:grid; gap:30px; align-items:center; min-height:130px; padding:22px 0; border-bottom:1px solid var(--line); } .product-table article.with-image { grid-template-columns:minmax(230px,.9fr) 1.05fr .55fr 1.45fr max-content; min-height:230px; } .product-table article.without-image { grid-template-columns:1.1fr .55fr 1.7fr max-content; } .product-image { min-width:0; height:190px; display:flex; align-items:center; justify-content:center; padding:16px; overflow:hidden; background:var(--soft); } .product-image img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 13px 12px rgba(23,32,25,.14)); transition:transform .25s ease; } .product-image:hover img { transform:scale(1.025); } .product-table h3 { margin:5px 0 0; font-size:24px; } .product-table article>div>span { color:var(--green); font-size:10px; font-weight:700; text-transform:uppercase; } .product-table .product-meta { display:block; margin-top:8px; color:var(--muted); font-size:11px; } .product-table .state { width:max-content; padding:6px 10px; border-radius:999px; background:#f3e5bd; font-size:11px; font-weight:600; } .product-table p { margin:0; color:var(--muted); line-height:1.65; font-size:13px; } .product-table .product-link { color:var(--green); font-size:12px; font-weight:600; white-space:nowrap; }
+	.product-table { border-top:1px solid var(--ink); } .product-table article { display:grid; gap:30px; align-items:center; min-height:130px; padding:22px 0; border-bottom:1px solid var(--line); } .product-table article.with-image { grid-template-columns:minmax(230px,.9fr) 1.05fr .55fr 1.45fr max-content; min-height:230px; } .product-table article.without-image { grid-template-columns:1.1fr .55fr 1.7fr max-content; } .product-image { min-width:0; height:190px; display:flex; align-items:center; justify-content:center; padding:16px; overflow:hidden; background:var(--soft); } .product-image img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 13px 12px rgba(23,32,25,.14)); transition:transform .25s ease; } .product-image:hover img { transform:scale(1.025); } .product-table h3 { margin:5px 0 0; font-size:24px; } .product-table article>div>span { color:var(--green); font-size:10px; font-weight:700; text-transform:uppercase; } .product-table .product-meta { display:block; margin-top:8px; color:var(--muted); font-size:11px; } .product-table .state { width:max-content; padding:6px 10px; border-radius:999px; background:#f3e5bd; font-size:11px; font-weight:600; } .product-table p { margin:0; color:var(--muted); line-height:1.65; font-size:13px; } .product-links { display:grid; justify-items:start; gap:10px; } .product-table .product-link { color:var(--green); font-size:12px; font-weight:600; white-space:nowrap; } .product-table .product-link.featured { padding:8px 11px; color:white; background:var(--green); border-radius:2px; }
 	.principles { background:var(--soft); } .principle-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0 6vw; } .principle-grid article { display:grid; grid-template-columns:40px 1fr; padding:27px 0; border-top:1px solid #c8d0c8; } .principle-grid span { color:var(--green); font-size:11px; } .principle-grid h3 { margin:0 0 12px; font-size:18px; } .principle-grid p { grid-column:2; margin:0; color:var(--muted); line-height:1.7; font-size:13px; }
 	.about { background:white; } .founder-card { max-width:1120px; margin-left:auto; display:grid; grid-template-columns:minmax(280px,.8fr) minmax(0,1.3fr); gap:clamp(48px,7vw,105px); align-items:center; } .founder-photo { margin:0; overflow:hidden; background:var(--soft); border:1px solid var(--line); border-radius:3px; } .founder-photo img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; } .founder-profile .label { margin-bottom:16px; } .founder-profile h3 { margin:0; font-size:clamp(36px,4vw,54px); line-height:1.08; letter-spacing:-.045em; font-weight:600; } .founder-name-latin { margin:10px 0 0; color:var(--green); font-size:12px; font-weight:600; letter-spacing:.06em; } .founder-bio { max-width:650px; margin:30px 0 0; color:var(--muted); font-size:15px; line-height:1.9; } .founder-links { display:flex; flex-wrap:wrap; gap:14px 28px; margin-top:34px; } .founder-links a { color:var(--green); font-size:12px; font-weight:600; }
 	.resource-list { border-top:1px solid var(--ink); } .resource-list a { display:flex; align-items:center; justify-content:space-between; gap:30px; padding:24px 0; border-bottom:1px solid var(--line); } .resource-list h3 { margin:0 0 6px; font-size:20px; } .resource-list p { margin:0; color:var(--muted); font-size:13px; } .resource-list span { color:var(--green); font-size:12px; font-weight:600; white-space:nowrap; } .canonical { margin:34px 0 0; color:var(--muted); font-size:12px; }
-	footer { min-height:200px; display:grid; grid-template-columns:1fr auto auto; gap:70px; align-items:center; padding:50px max(7vw,calc((100% - var(--content-max))/2)); color:rgba(255,255,255,.65); background:#111a14; } footer img { width:130px; filter:brightness(0) invert(1); } footer p { margin:12px 0 0; font-size:12px; } .footer-links { display:flex; gap:25px; font-size:12px; } footer small { font-size:11px; }
-	@media (max-width:1100px) { .product-table article.with-image { grid-template-columns:minmax(210px,.8fr) 1fr auto; } .product-table article.with-image .product-image { grid-column:1; grid-row:1/4; } .product-table article.with-image .product-identity { grid-column:2; grid-row:1; } .product-table article.with-image .state { grid-column:3; grid-row:1; } .product-table article.with-image p { grid-column:2/4; grid-row:2; } .product-table article.with-image .product-link { grid-column:2/4; grid-row:3; } }
-	@media (max-width:900px) { header { grid-template-columns:1fr auto; } nav { display:none; } .hero { grid-template-columns:1fr; } .hero aside { display:grid; grid-template-columns:100px 1fr; gap:30px; } .hero aside img { margin:auto; } .overview,.path { grid-template-columns:1fr; } .section-head { grid-template-columns:1fr; gap:8px; } .hardware-grid { grid-template-columns:1fr; } .hardware-grid article { min-height:auto; border-right:0; border-bottom:1px solid var(--line); } .hardware-grid h3 { margin-top:35px; } .core-family { grid-template-columns:1fr; padding:45px; } .product-table article.without-image { grid-template-columns:1fr auto; } .product-table article.without-image p,.product-table article.without-image .product-link { grid-column:1/-1; } .principle-grid { grid-template-columns:1fr; } .founder-card { grid-template-columns:minmax(240px,.75fr) minmax(0,1fr); gap:40px; } }
-	@media (max-width:560px) { header { height:64px; padding:0 20px; } .brand img { width:120px; } .github { display:none; } .hero,.section { padding:75px 20px; } .hero { min-height:auto; } h1 { font-size:45px; } .lead { font-size:14px; } .hero aside { display:block; } .hero aside img { margin-bottom:30px; } .section-head { margin-bottom:45px; } .overview { gap:55px; } .comparison { overflow-x:auto; } .comparison-row { min-width:560px; } .comparison-row>div { padding:12px 10px; font-size:11px; } .core-family { margin-top:70px; padding:32px 20px; } .family-diagram { padding:10px 0; } .cores { grid-template-columns:1fr; } .cores div { min-height:68px; } .connectors { display:none; } .station-box { margin-top:12px; } .product-table article { gap:15px; } .product-table article.with-image { grid-template-columns:1fr auto; padding:28px 0; } .product-table article.with-image .product-image { grid-column:1/-1; grid-row:auto; height:210px; margin-bottom:8px; } .product-table article.with-image .product-identity { grid-column:1; grid-row:auto; } .product-table article.with-image .state { grid-column:2; grid-row:auto; } .product-table article.with-image p,.product-table article.with-image .product-link { grid-column:1/-1; grid-row:auto; } .product-table h3 { font-size:20px; } .founder-card { grid-template-columns:1fr; gap:36px; } .founder-photo { max-width:430px; } .founder-profile h3 { font-size:38px; } .founder-bio { font-size:14px; } .founder-links { display:grid; gap:16px; } footer { grid-template-columns:1fr; gap:30px; padding:55px 20px; } }
+	@media (max-width:1100px) { .product-table article.with-image { grid-template-columns:minmax(210px,.8fr) 1fr auto; } .product-table article.with-image .product-image { grid-column:1; grid-row:1/4; } .product-table article.with-image .product-identity { grid-column:2; grid-row:1; } .product-table article.with-image .state { grid-column:3; grid-row:1; } .product-table article.with-image p { grid-column:2/4; grid-row:2; } .product-table article.with-image .product-links { grid-column:2/4; grid-row:3; } }
+	@media (max-width:900px) { .hero { grid-template-columns:1fr; } .hero aside { display:grid; grid-template-columns:100px 1fr; gap:30px; } .hero aside img { margin:auto; } .overview,.path { grid-template-columns:1fr; } .section-head { grid-template-columns:1fr; gap:8px; } .hardware-grid { grid-template-columns:1fr; } .hardware-grid article { min-height:auto; border-right:0; border-bottom:1px solid var(--line); } .hardware-grid h3 { margin-top:35px; } .core-family { grid-template-columns:1fr; padding:45px; } .product-table article.without-image { grid-template-columns:1fr auto; } .product-table article.without-image p,.product-table article.without-image .product-links { grid-column:1/-1; } .principle-grid { grid-template-columns:1fr; } .founder-card { grid-template-columns:minmax(240px,.75fr) minmax(0,1fr); gap:40px; } }
+	@media (max-width:560px) { .hero,.section { padding:75px 20px; } .hero { min-height:auto; } h1 { font-size:45px; } .lead { font-size:14px; } .hero aside { display:block; } .hero aside img { margin-bottom:30px; } .section-head { margin-bottom:45px; } .overview { gap:55px; } .comparison { overflow-x:auto; } .comparison-row { min-width:560px; } .comparison-row>div { padding:12px 10px; font-size:11px; } .core-family { margin-top:70px; padding:32px 20px; } .family-diagram { padding:10px 0; } .cores { grid-template-columns:1fr; } .cores div { min-height:68px; } .connectors { display:none; } .station-box { margin-top:12px; } .product-table article { gap:15px; } .product-table article.with-image { grid-template-columns:1fr auto; padding:28px 0; } .product-table article.with-image .product-image { grid-column:1/-1; grid-row:auto; height:210px; margin-bottom:8px; } .product-table article.with-image .product-identity { grid-column:1; grid-row:auto; } .product-table article.with-image .state { grid-column:2; grid-row:auto; } .product-table article.with-image p,.product-table article.with-image .product-links { grid-column:1/-1; grid-row:auto; } .product-table h3 { font-size:20px; } .founder-card { grid-template-columns:1fr; gap:36px; } .founder-photo { max-width:430px; } .founder-profile h3 { font-size:38px; } .founder-bio { font-size:14px; } .founder-links { display:grid; gap:16px; } }
 </style>
