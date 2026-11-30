@@ -7,6 +7,7 @@ const repositories = [
 	{ name: 'craftvia-core-s-g031', id: 'core-s-g031' },
 	{ name: 'craftvia-core-s-g431', id: 'core-s-g431' },
 	{ name: 'craftvia-core-s-RP235xA', id: 'core-s-rp235xa' },
+	{ name: 'craftvia-core-s-ML63Q253x', id: 'core-s-ml63q253x' },
 	{ name: 'craftvia-station-s', id: 'station-s' },
 	{ name: 'craftvia-makercard-s', id: 'makercard-s' },
 ];

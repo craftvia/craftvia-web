@@ -21,8 +21,8 @@ export interface ProductMetadata {
 	image: string;
 	documents: {
 		specification: { en: string; ja: string };
-		verificationPlan: { en: string; ja: string };
-		releaseNotes: string;
+		verificationPlan?: { en: string; ja: string };
+		releaseNotes?: string;
 	};
 }
 
@@ -30,6 +30,7 @@ const repositories = [
 	{ name: 'craftvia-core-s-g031', id: 'core-s-g031' },
 	{ name: 'craftvia-core-s-g431', id: 'core-s-g431' },
 	{ name: 'craftvia-core-s-RP235xA', id: 'core-s-rp235xa' },
+	{ name: 'craftvia-core-s-ML63Q253x', id: 'core-s-ml63q253x' },
 	{ name: 'craftvia-station-s', id: 'station-s' },
 	{ name: 'craftvia-makercard-s', id: 'makercard-s' },
 ] as const;
@@ -90,7 +91,26 @@ function validateProduct(value: unknown, repositoryName: string, expectedId: str
 	const documentsValue = value.documents;
 	if (!isRecord(documentsValue)) throw new Error(`${source}: "documents" must be an object.`);
 	const specification = requireLocalizedText(documentsValue.specification, 'specification', `${source}.documents`);
-	const verificationPlan = requireLocalizedText(documentsValue.verificationPlan, 'verificationPlan', `${source}.documents`);
+	const documents: ProductMetadata['documents'] = {
+		specification: {
+			en: requireRelativePath(specification.en, 'specification.en', source),
+			ja: requireRelativePath(specification.ja, 'specification.ja', source),
+		},
+	};
+	if (documentsValue.verificationPlan !== undefined) {
+		const plan = requireLocalizedText(documentsValue.verificationPlan, 'verificationPlan', `${source}.documents`);
+		documents.verificationPlan = {
+			en: requireRelativePath(plan.en, 'verificationPlan.en', source),
+			ja: requireRelativePath(plan.ja, 'verificationPlan.ja', source),
+		};
+	}
+	if (documentsValue.releaseNotes !== undefined) {
+		documents.releaseNotes = requireRelativePath(
+			requireString(documentsValue, 'releaseNotes', `${source}.documents`),
+			'releaseNotes',
+			source,
+		);
+	}
 
 	return {
 		schemaVersion: 1,
@@ -106,21 +126,7 @@ function validateProduct(value: unknown, repositoryName: string, expectedId: str
 		repository,
 		sourceRef: requireString(value, 'sourceRef', source),
 		image: requireRelativePath(requireString(value, 'image', source), 'image', source),
-		documents: {
-			specification: {
-				en: requireRelativePath(specification.en, 'specification.en', source),
-				ja: requireRelativePath(specification.ja, 'specification.ja', source),
-			},
-			verificationPlan: {
-				en: requireRelativePath(verificationPlan.en, 'verificationPlan.en', source),
-				ja: requireRelativePath(verificationPlan.ja, 'verificationPlan.ja', source),
-			},
-			releaseNotes: requireRelativePath(
-				requireString(documentsValue, 'releaseNotes', `${source}.documents`),
-				'releaseNotes',
-				source,
-			),
-		},
+		documents,
 	};
 }
 
