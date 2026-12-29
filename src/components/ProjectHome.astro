@@ -15,19 +15,19 @@ const copy = ja ? {
 	description: 'CraftViaは、マイコンやFPGAなど、さまざまな半導体を使った試作から製品開発までを支えるオープンな組み込み開発基盤です。',
 	nav: ['概要', 'ハードウェア', '開発状況', '設計原則', '運営者'],
 	label: 'オープンハードウェア・プロジェクト',
-	headline: '試作から製品までを、\nひとつの開発経路に。',
-	lead: 'CraftViaは、さまざまな半導体を使った開発をもっと手軽にするオープンな組み込み開発基盤です。試したいチップを載せたCoreに差し替えても、給電・書き込み・計測には同じStationを使えるように設計しています。',
+	headline: '同じ開発環境で、\n異なるチップを試す。',
+	lead: 'CraftViaは、マイコンなどの半導体を差し替えて試せるオープンな組み込み開発基盤です。チップを載せたモジュール（Core）を交換し、給電・書き込み・計測には共通の開発ボード（Station）を使います。',
 	docs: 'ドキュメントを見る', github: 'GitHubで見る',
 	statusLabel: 'プロジェクト状況', status: '初期開発中', updated: '2026年12月',
-	whyLabel: '概要', whyTitle: '開発ボードと専用PCBの\nあいだをつなぐ。',
+	whyLabel: '概要', whyTitle: 'CraftViaでできること',
 	why: ['試したい半導体に合わせてCoreを選び、電源や計測の配線を毎回組み直す手間を減らします。', '書き込み、電源操作、ログ、電圧・電流測定を共通のStationへ集約します。', '試作で得た回路、ファームウェア、測定結果を次の設計へ持ち出せる形で残します。'],
-	hardwareLabel: 'システム構成', hardwareTitle: '3つの役割を分離する',
+	hardwareLabel: 'システム構成', hardwareTitle: 'Core・Station・Carrierの役割',
 	hardware: [
 		['Core', '試したい半導体を載せるモジュール', '半導体とその動作に必要な回路を小さな基板にまとめます。Stationで試したCoreをそのまま実機に搭載できます。'],
 		['Station', '作り込む場所', '配線、書き込み、電源操作、ログ取得、電圧・電流測定を集約した開発・評価環境です。'],
 		['Carrier', 'Coreを働かせる場所', 'センサー、通信、駆動回路など、装置ごとに異なる機能とCoreを接続する実装先です。'],
 	],
-	modelLabel: 'Coreという考え方', modelTitle: '開発機能を、\nStationにまとめる。',
+	modelLabel: 'Coreという考え方', modelTitle: '一般的な開発ボードとの違い',
 	modelIntro: '一般的な開発ボードは、評価するチップに加えてデバッガ、USB、電源、スイッチ、LEDなどを一枚にまとめます。CraftViaは、繰り返し使用する開発機能をStationへ移し、Coreにはチップを安定して動かすための必要十分な回路だけを残します。',
 	compare: [
 		['', '一般的な開発ボード', 'CraftVia Core'],
@@ -36,10 +36,10 @@ const copy = ja ? {
 		['電源・計測', 'ボードごとに異なる', 'Stationで共通化し、測定可能'],
 		['実機への移行', '開発機能ごと搭載、または再設計', '開発済みのCoreをそのまま移動'],
 	],
-	familyTitle: '半導体を変えても、同じStationで。',
+	familyTitle: 'Coreの種類と開発予定',
 	familyText: 'たとえば、マイコンを替えて同じ条件で消費電流を比べたり、FPGAで独自のデジタル回路を試したり。共通のCore-S端子でこうした開発ができるよう、マイコンに続いてFPGA搭載Coreも計画しています。',
-	familyCores: ['G031', 'G431', 'RP235xA', 'ML63Q253x', 'ESP32-C6', 'FPGA'], familyStation: 'Common Station',
-	pathLabel: '開発経路', pathTitle: '試作したCoreから製品へ。',
+	familyCores: ['STM32G031', 'STM32G431', 'RP235xA', 'ML63Q253x', 'ESP32-C6', 'FPGA'], familyStation: 'Common Station',
+	pathLabel: '開発経路', pathTitle: '試作後の実装方法',
 	pathIntro: '試作に使ったCoreをそのまま製品に組み込めます。サイズや生産数に応じて、公開された回路図をもとにチップを専用基板へ直接搭載する方法も選べます。',
 	path: ['Station + Core', '試作・ユニバーサル基板', 'Core + 専用Carrier', 'チップ直載せ設計'],
 	statusSection: '開発状況', statusTitle: '開発中・計画中のハードウェア',
@@ -47,9 +47,9 @@ const copy = ja ? {
 		['Core-S ESP32-C6', 'Core', '仕様検討中', '無線通信に対応する次期Core候補として、電源、Boot・Debug経路、Core-S端子構成を検討しています。'],
 		['Core-S FPGA', 'Core', '計画中', '独自のデジタル回路を試せるCoreを計画しています。LatticeのiCE40UP5Kを候補に、書き込み方法を検討中です。'],
 	],
-	principlesLabel: '設計原則', principlesTitle: '公開し、測り、再現できること。',
+	principlesLabel: '設計原則', principlesTitle: '設計と検証の方針',
 	principles: [['01', 'Develop, measure, move, graduate', 'Stationで開発・計測し、実機へ移し、必要なら直載せ設計へ卒業する。'], ['02', 'Measure from the beginning', '書き込み、ログ、電圧、電流、テストポイントを後付けにしない。'], ['03', 'Document the reasoning', '設計データだけでなく、制約、失敗、測定条件、選定理由も公開する。'], ['04', 'Validate through real projects', '机上の汎用性ではなく、実際の試作と装置開発から得た知見を反映する。']],
-	aboutLabel: 'プロジェクトについて', aboutTitle: 'CraftViaを、公開しながら育てていく。',
+	aboutLabel: 'プロジェクトについて', aboutTitle: '開発者と公開情報',
 	aboutIntro: 'CraftViaは、仕様、設計データ、検証結果に加えて、設計上の判断や開発過程も公開し、再現可能な組み込み開発基盤として育てていくプロジェクトです。',
 	founderName: '池田 航平', founderNameLatin: 'Kohei Ikeda', founderRole: 'プロジェクト発起人・開発者',
 	founderBio: '回路設計、基板設計、ファームウェア、試作、計測を横断して組み込み機器の開発に取り組んでいます。試作から製品指向のハードウェアまでを、公開された再現可能な開発経路でつなぐことを目的にCraftViaを立ち上げました。',
@@ -63,19 +63,19 @@ const copy = ja ? {
 	description: 'CraftVia is an open platform for trying different chips, from microcontrollers to FPGAs, and taking embedded designs from prototype to product.',
 	nav: ['Overview', 'Hardware', 'Status', 'Principles', 'About'],
 	label: 'AN OPEN HARDWARE PROJECT',
-	headline: 'One development path,\nfrom prototype to product.',
-	lead: 'CraftVia is an open platform designed to make it easier to build with different chips. Swap the Core module to try a new chip and keep the same Station for power, programming and measurement.',
+	headline: 'One setup for testing\ndifferent chips.',
+	lead: 'CraftVia is an open embedded development platform. Swap the module that carries the chip (Core) and reuse the same board (Station) for power, programming and measurement.',
 	docs: 'Read the documentation', github: 'View on GitHub',
 	statusLabel: 'Project status', status: 'Early development', updated: 'December 2026',
-	whyLabel: 'Overview', whyTitle: 'Bridging development boards\nand custom PCBs.',
+	whyLabel: 'Overview', whyTitle: 'What you can do with CraftVia',
 	why: ['Choose a Core for the chip you want to try and reuse your power and measurement setup.', 'Bring programming, power control, logging, voltage, and current measurement into one reusable Station.', 'Carry circuits, firmware, and measured results from an early prototype into the next design.'],
-	hardwareLabel: 'System', hardwareTitle: 'Three clearly separated roles',
+	hardwareLabel: 'System', hardwareTitle: 'Core, Station and Carrier',
 	hardware: [
 		['Core', 'A module for your chip', 'The Core carries the chip and the circuitry it needs to run. Test it on a Station, then install the same module in your device.'],
 		['Station', 'The place where you develop', 'A reusable environment for wiring, programming, power control, logging, voltage measurement, and current measurement.'],
 		['Carrier', 'The place where the Core works', 'The application-specific circuit connecting the Core to sensors, communications, drivers, power, and the outside world.'],
 	],
-	modelLabel: 'The Core model', modelTitle: 'Bring development tools\ntogether on the Station.',
+	modelLabel: 'The Core model', modelTitle: 'Development board comparison',
 	modelIntro: 'A typical development board combines a chip with a debugger, USB interface, power supplies, switches and LEDs. CraftVia puts reusable tools on the Station, leaving the chip and its support circuitry on the Core.',
 	compare: [
 		['', 'Typical development board', 'CraftVia Core'],
@@ -84,10 +84,10 @@ const copy = ja ? {
 		['Power and measurement', 'Different for every board', 'Shared and measurable on the Station'],
 		['Moving into a device', 'Carry development features or redesign', 'Move the developed Core directly'],
 	],
-	familyTitle: 'Different chips. One Station.',
+	familyTitle: 'Current and planned Core modules',
 	familyText: 'Compare current draw across microcontrollers under the same conditions, or try a custom digital circuit on an FPGA. We plan to add an FPGA Core alongside the microcontroller modules using the same Core-S interface.',
-	familyCores: ['G031', 'G431', 'RP235xA', 'ML63Q253x', 'ESP32-C6', 'FPGA'], familyStation: 'Common Station',
-	pathLabel: 'Development path', pathTitle: 'From a working Core to a product.',
+	familyCores: ['STM32G031', 'STM32G431', 'RP235xA', 'ML63Q253x', 'ESP32-C6', 'FPGA'], familyStation: 'Common Station',
+	pathLabel: 'Development path', pathTitle: 'Hardware options after prototyping',
 	pathIntro: 'Use the same Core in your product. If size or production volume calls for a custom board, use the published schematics to integrate the chip directly.',
 	path: ['Station + Core', 'Prototype / perfboard', 'Core + custom Carrier', 'Chip on custom PCB'],
 	statusSection: 'Development status', statusTitle: 'Hardware in development and planned',
@@ -95,9 +95,9 @@ const copy = ja ? {
 		['Core-S ESP32-C6', 'Core', 'Specification in progress', 'A candidate next Core with wireless connectivity. Power, boot and debug paths, and the Core-S contact arrangement are under consideration.'],
 		['Core-S FPGA', 'Core', 'Planned', 'We are considering the Lattice iCE40UP5K for an FPGA Core. Chip selection and the programming method are still under review.'],
 	],
-	principlesLabel: 'Design principles', principlesTitle: 'Open, measurable, reproducible.',
+	principlesLabel: 'Design principles', principlesTitle: 'Design and testing practices',
 	principles: [['01', 'Develop, measure, move, graduate', 'Develop and measure on the Station, then use the Core in your device or integrate the chip directly.'], ['02', 'Measure from the beginning', 'Programming, logs, voltage, current, and test points are part of the design—not an afterthought.'], ['03', 'Document the reasoning', 'Publish constraints, failures, measurement conditions, and decisions alongside design files.'], ['04', 'Validate through real projects', 'Improve the platform using evidence from real prototypes, fixtures, and devices.']],
-	aboutLabel: 'About the project', aboutTitle: 'Building CraftVia in the open.',
+	aboutLabel: 'About the project', aboutTitle: 'Developer and public resources',
 	aboutIntro: 'CraftVia publishes specifications, design files, verification results, and the reasoning behind the work. It is being developed as an open and reproducible path for embedded hardware.',
 	founderName: 'Kohei Ikeda', founderNameLatin: '', founderRole: 'Founder & Developer',
 	founderBio: 'An embedded systems and hardware developer working across circuit design, PCB development, firmware, prototyping, and measurement. He started CraftVia to connect early prototypes and product-oriented hardware through an open, reproducible development path.',
@@ -127,7 +127,9 @@ const productRows = [
 		role: roleLabels[product.role],
 		state: hardwareStatusLabels[product.hardwareStatus],
 		meta: `${product.productVersion} ${product.pcbRevision} · ${designStatusLabels[product.designStatus]} · ${verificationStatusLabels[product.verificationStatus]}`,
-		summary: product.summary[lang],
+		summary: product.id === 'station-s'
+			? product.summary[lang].replace('6層開発基板', '開発基板').replace(/^Six-layer /, '')
+			: product.summary[lang],
 		href: product.repository,
 		image: `/generated/products/${product.id}${product.image.slice(product.image.lastIndexOf('.'))}`,
 		pageHref: product.id === 'makercard-s' ? '/mc' : null,
@@ -250,9 +252,13 @@ const ogImageAlt = ja
 	.path-steps { border-top:1px solid rgba(255,255,255,.35); } .path-steps div { display:grid; grid-template-columns:40px 1fr 20px; align-items:center; min-height:78px; border-bottom:1px solid rgba(255,255,255,.35); } .path-steps span { color:var(--accent); font-size:11px; } .path-steps strong { font-size:16px; } .path-steps b { color:var(--accent); font-size:16px; font-weight:400; }
 	.product-table { border-top:1px solid var(--ink); } .product-table article { display:grid; gap:30px; align-items:center; min-height:130px; padding:22px 0; border-bottom:1px solid var(--line); } .product-table article.with-image { grid-template-columns:minmax(230px,.9fr) 1.05fr .55fr 1.45fr max-content; min-height:230px; } .product-table article.without-image { grid-template-columns:1.1fr .55fr 1.7fr max-content; } .product-image { min-width:0; height:190px; display:flex; align-items:center; justify-content:center; padding:16px; overflow:hidden; background:var(--soft); } .product-image img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 13px 12px rgba(23,32,25,.14)); transition:transform .25s ease; } .product-image:hover img { transform:scale(1.025); } .product-table h3 { margin:5px 0 0; font-size:24px; } .product-table article>div>span { color:var(--green); font-size:10px; font-weight:700; text-transform:uppercase; } .product-table .product-meta { display:block; margin-top:8px; color:var(--muted); font-size:11px; } .product-table .state { width:max-content; padding:6px 10px; border-radius:999px; background:#f3e5bd; font-size:11px; font-weight:600; } .product-table p { margin:0; color:var(--muted); line-height:1.65; font-size:13px; } .product-links { display:grid; justify-items:start; gap:10px; } .product-table .product-link { color:var(--green); font-size:12px; font-weight:600; white-space:nowrap; } .product-table .product-link.featured { padding:8px 11px; color:white; background:var(--green); border-radius:2px; }
 	.principles { background:var(--soft); } .principle-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0 6vw; } .principle-grid article { display:grid; grid-template-columns:40px 1fr; padding:27px 0; border-top:1px solid #c8d0c8; } .principle-grid span { color:var(--green); font-size:11px; } .principle-grid h3 { margin:0 0 12px; font-size:18px; } .principle-grid p { grid-column:2; margin:0; color:var(--muted); line-height:1.7; font-size:13px; }
-	.about { background:white; } .founder-card { max-width:1120px; margin-left:auto; display:grid; grid-template-columns:minmax(280px,.8fr) minmax(0,1.3fr); gap:clamp(48px,7vw,105px); align-items:center; } .founder-photo { margin:0; overflow:hidden; background:var(--soft); border:1px solid var(--line); border-radius:3px; } .founder-photo img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; } .founder-profile .label { margin-bottom:16px; } .founder-profile h3 { margin:0; font-size:clamp(36px,4vw,54px); line-height:1.08; letter-spacing:-.045em; font-weight:600; } .founder-name-latin { margin:10px 0 0; color:var(--green); font-size:12px; font-weight:600; letter-spacing:.06em; } .founder-bio { max-width:650px; margin:30px 0 0; color:var(--muted); font-size:15px; line-height:1.9; } .founder-links { display:flex; flex-wrap:wrap; gap:14px 28px; margin-top:34px; } .founder-links a { color:var(--green); font-size:12px; font-weight:600; }
+	.about { background:white; } .founder-card { max-width:860px; margin-inline:auto; display:grid; grid-template-columns:144px minmax(0,1fr); gap:48px; align-items:start; } .founder-photo { margin:0; overflow:hidden; background:var(--soft); border:1px solid var(--line); border-radius:50%; } .founder-photo img { display:block; width:100%; aspect-ratio:1; object-fit:cover; object-position:50% 30%; } .founder-profile .label { margin-bottom:16px; } .founder-profile h3 { margin:0; font-size:clamp(36px,4vw,54px); line-height:1.08; letter-spacing:-.045em; font-weight:600; } .founder-name-latin { margin:10px 0 0; color:var(--green); font-size:12px; font-weight:600; letter-spacing:.06em; } .founder-bio { max-width:650px; margin:30px 0 0; color:var(--muted); font-size:15px; line-height:1.9; } .founder-links { display:flex; flex-wrap:wrap; gap:14px 28px; margin-top:34px; } .founder-links a { color:var(--green); font-size:12px; font-weight:600; }
 	.resource-list { border-top:1px solid var(--ink); } .resource-list a { display:flex; align-items:center; justify-content:space-between; gap:30px; padding:24px 0; border-bottom:1px solid var(--line); } .resource-list h3 { margin:0 0 6px; font-size:20px; } .resource-list p { margin:0; color:var(--muted); font-size:13px; } .resource-list span { color:var(--green); font-size:12px; font-weight:600; white-space:nowrap; } .canonical { margin:34px 0 0; color:var(--muted); font-size:12px; }
 	@media (max-width:1100px) { .product-table article.with-image { grid-template-columns:minmax(210px,.8fr) 1fr auto; } .product-table article.with-image .product-image { grid-column:1; grid-row:1/4; } .product-table article.with-image .product-identity { grid-column:2; grid-row:1; } .product-table article.with-image .state { grid-column:3; grid-row:1; } .product-table article.with-image p { grid-column:2/4; grid-row:2; } .product-table article.with-image .product-links { grid-column:2/4; grid-row:3; } }
-	@media (max-width:900px) { .hero { grid-template-columns:1fr; } .hero aside { display:grid; grid-template-columns:100px 1fr; gap:30px; } .hero aside img { margin:auto; } .overview,.path { grid-template-columns:1fr; } .section-head { grid-template-columns:1fr; gap:8px; } .hardware-grid { grid-template-columns:1fr; } .hardware-grid article { min-height:auto; border-right:0; border-bottom:1px solid var(--line); } .hardware-grid h3 { margin-top:35px; } .core-family { grid-template-columns:1fr; padding:45px; } .product-table article.without-image { grid-template-columns:1fr auto; } .product-table article.without-image p,.product-table article.without-image .product-links { grid-column:1/-1; } .principle-grid { grid-template-columns:1fr; } .founder-card { grid-template-columns:minmax(240px,.75fr) minmax(0,1fr); gap:40px; } }
-	@media (max-width:560px) { .hero,.section { padding:75px 20px; } .hero { min-height:auto; } h1 { font-size:45px; } .lead { font-size:14px; } .hero aside { display:block; } .hero aside img { margin-bottom:30px; } .section-head { margin-bottom:45px; } .overview { gap:55px; } .comparison { overflow-x:auto; } .comparison-row { min-width:560px; } .comparison-row>div { padding:12px 10px; font-size:11px; } .core-family { margin-top:70px; padding:32px 20px; } .family-diagram { padding:10px 0; } .cores { grid-template-columns:1fr; } .cores div { min-height:68px; } .connectors { display:none; } .station-box { margin-top:12px; } .product-table article { gap:15px; } .product-table article.with-image { grid-template-columns:1fr auto; padding:28px 0; } .product-table article.with-image .product-image { grid-column:1/-1; grid-row:auto; height:210px; margin-bottom:8px; } .product-table article.with-image .product-identity { grid-column:1; grid-row:auto; } .product-table article.with-image .state { grid-column:2; grid-row:auto; } .product-table article.with-image p,.product-table article.with-image .product-links { grid-column:1/-1; grid-row:auto; } .product-table h3 { font-size:20px; } .founder-card { grid-template-columns:1fr; gap:36px; } .founder-photo { max-width:430px; } .founder-profile h3 { font-size:38px; } .founder-bio { font-size:14px; } .founder-links { display:grid; gap:16px; } }
+	@media (max-width:900px) { .hero { grid-template-columns:1fr; } .hero aside { display:grid; grid-template-columns:100px 1fr; gap:30px; } .hero aside img { margin:auto; } .overview,.path { grid-template-columns:1fr; } .section-head { grid-template-columns:1fr; gap:8px; } .hardware-grid { grid-template-columns:1fr; } .hardware-grid article { min-height:auto; border-right:0; border-bottom:1px solid var(--line); } .hardware-grid h3 { margin-top:35px; } .core-family { grid-template-columns:1fr; padding:45px; } .product-table article.without-image { grid-template-columns:1fr auto; } .product-table article.without-image p,.product-table article.without-image .product-links { grid-column:1/-1; } .principle-grid { grid-template-columns:1fr; } .founder-card { grid-template-columns:112px minmax(0,1fr); gap:28px; } }
+	@media (max-width:560px) { .hero,.section { padding:75px 20px; } .hero { min-height:auto; } h1 { font-size:45px; } .lead { font-size:14px; } .hero aside { display:block; } .hero aside img { margin-bottom:30px; } .section-head { margin-bottom:45px; } .overview { gap:55px; } .comparison { overflow-x:auto; } .comparison-row { min-width:560px; } .comparison-row>div { padding:12px 10px; font-size:11px; } .core-family { margin-top:70px; padding:32px 20px; } .family-diagram { padding:10px 0; } .cores { grid-template-columns:1fr; } .cores div { min-height:68px; } .connectors { display:none; } .station-box { margin-top:12px; } .product-table article { gap:15px; } .product-table article.with-image { grid-template-columns:1fr auto; padding:28px 0; } .product-table article.with-image .product-image { grid-column:1/-1; grid-row:auto; height:210px; margin-bottom:8px; } .product-table article.with-image .product-identity { grid-column:1; grid-row:auto; } .product-table article.with-image .state { grid-column:2; grid-row:auto; } .product-table article.with-image p,.product-table article.with-image .product-links { grid-column:1/-1; grid-row:auto; } .product-table h3 { font-size:20px; } .founder-card { grid-template-columns:1fr; gap:20px; } .founder-photo { width:96px; } .founder-profile h3 { font-size:38px; } .founder-bio { font-size:14px; } .founder-links { display:grid; gap:16px; } }
+	@media (max-width:560px) {
+		h1 { font-size:min(45px,calc((100vw - 56px) / 9.6)); line-height:1.2; }
+		h1:lang(en) { font-size:min(45px,calc((100vw - 56px) / 10.5)); }
+	}
 </style>
