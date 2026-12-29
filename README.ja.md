@@ -29,9 +29,11 @@ npm run dev
 
 ## 製品Metadata
 
-ハードウェア概要は、Core-S G031、Station-S、MakerCard-Sの各repoにある`product.json`から生成します。`npm run dev`、`npm run build`、`npm run deploy`では、主処理の開始前に同期を自動実行します。
+ハードウェア概要は、Core-S、Station-S、MakerCard-Sの各repoにある`product.json`から生成します。`npm run dev`、`npm run build`、`npm run deploy`では、主処理の開始前に同期を自動実行します。
 
 Local開発では、`craftvia-web`と同じ階層にある各製品repoを優先して参照します。単独の公開Buildなどで製品repoが存在しない場合は、各GitHub repoの正本Metadataと代表WebP画像を取得します。新しいMetadataへ依存するWeb BuildをDeployする前に、対象ハードウェアrepoを先に公開してください。
+
+Station-S v2の一覧画像には、製品メタデータが指定する3DレンダリングのWebP版を使います。同期後は日英のトップページでv2 Rev0の表示と画像を確認してください。原寸PNGはStation-Sリポジトリにあります。
 
 同期したMetadataと画像は、Build入力として`src/generated/`と`public/generated/`へ配置し、Gitの管理対象から除外します。
 
